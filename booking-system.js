@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const redisClient = require("./redisClient");
 const { v4: uuidv4 } = require("uuid");
@@ -5,8 +6,8 @@ const { v4: uuidv4 } = require("uuid");
 const app = express();
 app.use(express.json());
 
-const PORT = 3000;
-const TOTAL_SEATS = 100;
+const PORT = process.env.PORT || 3000;
+const TOTAL_SEATS = process.env.TOTAL_SEATS || 100;
 
 async function initializeSeats() {
   const seats = await redisClient.get("available_seats");
